@@ -1,0 +1,1173 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zodooo — Build better systems for growing businesses</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-orange': '#FD761A',
+        'on-accent-orange': '#141B2B',
+        'surface-warm': '#FFFDF7',
+        'on-surface-warm': '#141B2B',
+        'outline-warm': '#EFE7DA',
+        'peach-glow': '#EBC3A6',
+        'peach-soft': '#F7E5D8',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'light-primary': '#003FE1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2F5BFF',
+        'light-on-primary-container': '#EFEFFF',
+        'light-secondary': '#9D4300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD761A',
+        'light-on-secondary-container': '#5C2400',
+        'light-tertiary': '#9A3200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C34100',
+        'light-on-tertiary-container': '#FFEDE8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#141B2B',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D3DAEF',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FF',
+        'light-surface-container': '#E9EDFF',
+        'light-surface-container-high': '#E1E8FD',
+        'light-surface-container-highest': '#DCE2F7',
+        'light-on-surface': '#141B2B',
+        'light-surface-variant': '#E0E1F5',
+        'light-on-surface-variant': '#434656',
+        'light-outline': '#747688',
+        'light-outline-variant': '#C4C5D9',
+        'light-inverse-surface': '#293040',
+        'light-inverse-on-surface': '#EDF0FF',
+        'light-inverse-primary': '#B9C3FF',
+        'dark-primary': '#B9C3FF',
+        'dark-on-primary': '#002388',
+        'dark-primary-container': '#2F5BFF',
+        'dark-on-primary-container': '#EFEFFF',
+        'dark-secondary': '#FFB690',
+        'dark-on-secondary': '#552100',
+        'dark-secondary-container': '#EC6A06',
+        'dark-on-secondary-container': '#421800',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5B1A00',
+        'dark-tertiary-container': '#C34100',
+        'dark-on-tertiary-container': '#FFEDE8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0C1322',
+        'dark-on-background': '#DCE2F7',
+        'dark-surface': '#0C1322',
+        'dark-surface-dim': '#0C1322',
+        'dark-surface-bright': '#323949',
+        'dark-surface-container-lowest': '#070E1D',
+        'dark-surface-container-low': '#141B2B',
+        'dark-surface-container': '#191F2F',
+        'dark-surface-container-high': '#232A3A',
+        'dark-surface-container-highest': '#2E3545',
+        'dark-on-surface': '#DCE2F7',
+        'dark-surface-variant': '#434656',
+        'dark-on-surface-variant': '#C4C5D9',
+        'dark-outline': '#8E90A2',
+        'dark-outline-variant': '#434656',
+        'dark-inverse-surface': '#DCE2F7',
+        'dark-inverse-on-surface': '#293040',
+        'dark-inverse-primary': '#1349F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '64px', letterSpacing: '-1.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '48px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @keyframes heroRise {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes waveDrift {
+      0% {
+        transform: scale(1.03) translate3d(0, 0, 0);
+      }
+      100% {
+        transform: scale(1.07) translate3d(-10px, -8px, 0);
+      }
+    }
+
+    @keyframes panelSwap {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .motion-hero-1 { animation: heroRise 480ms cubic-bezier(0.2, 0, 0, 1) 40ms both; }
+    .motion-hero-2 { animation: heroRise 520ms cubic-bezier(0.2, 0, 0, 1) 110ms both; }
+    .motion-hero-3 { animation: heroRise 520ms cubic-bezier(0.2, 0, 0, 1) 180ms both; }
+    .motion-hero-4 { animation: heroRise 520ms cubic-bezier(0.2, 0, 0, 1) 250ms both; }
+    .motion-hero-card { animation: heroRise 580ms cubic-bezier(0.2, 0, 0, 1) 200ms both; }
+
+    .motion-wave {
+      animation: waveDrift 14s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .motion-swap {
+      animation: panelSwap 260ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    article[data-component-type="card"],
+    [data-template-card],
+    #customizer-list label {
+      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out;
+    }
+
+    article[data-component-type="card"]:hover,
+    [data-template-card]:hover {
+      transform: translateY(-3px);
+    }
+
+    a .material-symbols-outlined,
+    button .material-symbols-outlined {
+      transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    a:hover .material-symbols-outlined,
+    button:hover .material-symbols-outlined {
+      transform: translate(2px, -1px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .motion-hero-1, .motion-hero-2, .motion-hero-3, .motion-hero-4, .motion-hero-card,
+      .motion-wave, .motion-swap {
+        animation: none !important;
+      }
+      article[data-component-type="card"]:hover,
+      [data-template-card]:hover,
+      a:hover .material-symbols-outlined,
+      button:hover .material-symbols-outlined {
+        transform: none !important;
+      }
+    }
+
+    .service-reel {
+      margin-top: 24px;
+      height: 3px;
+      background: rgba(110, 95, 84, .17);
+    }
+    .service-reel > span {
+      display: block;
+      height: 100%;
+      background: #c45115;
+      transform-origin: left;
+      transform: scaleX(var(--service-progress, .3333));
+    }
+    @media (min-width: 1024px) and (min-height: 640px) {
+      [data-service-track] article { min-height: clamp(340px, 54svh, 560px); }
+      #services aside { top: max(144px, 29svh); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .service-reel > span { transition: transform 420ms cubic-bezier(.22,1,.36,1); }
+      #home aside dl > div { animation: heroRise 500ms cubic-bezier(.22,1,.36,1) both; }
+      #home aside dl > div:nth-child(2) { animation-delay: 80ms; }
+      #home aside dl > div:nth-child(3) { animation-delay: 160ms; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Floating Pill Navigation -->
+    <div id="root"></div>
+    <script type="module" src="/src/landing-motion.js"></script>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <main class="flex-1">
+
+      <!-- Operational Proof Strip -->
+      <section aria-label="Delivery benchmarks" class="border-y border-light-outline-variant/40 bg-light-surface-container-lowest">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-gutter-xl">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-display text-headline-lg text-light-on-surface tabular-nums">99.98%</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">Production uptime across managed client workflows</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs sm:border-l sm:border-light-outline-variant/40 sm:pl-gutter-xl">
+              <span class="font-display text-headline-lg text-light-on-surface tabular-nums">14 days</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">Typical cycle from kickoff brief to first staged release</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs sm:border-l sm:border-light-outline-variant/40 sm:pl-gutter-xl">
+              <span class="font-display text-headline-lg text-light-on-surface tabular-nums">Zero</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">Unverified deploys—every change clears automated risk checks</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scroll-Expand Showcase Section -->
+      
+
+      <!-- Services Section -->
+      <section id="services" class="py-section-lg bg-light-surface">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end mb-section">
+            <div class="lg:col-span-7">
+              <span class="font-label text-label-lg text-light-primary-container block mb-gutter-sm">Core capabilities</span>
+              <h2 class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface text-balance">
+                Engineering that fits your existing operations
+              </h2>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                We replace fragile manual workarounds with durable software, reliable integrations, and verifiable security controls.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid gap-gutter-lg lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start">
+            <div class="grid min-w-0 gap-gutter-lg" data-service-track>
+
+            <!-- Custom Software -->
+            <article data-component-id="card-featured-bento" data-component-type="card" data-component-variant="action" class="flex flex-col justify-between rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 p-gutter-xl shadow-lg shadow-light-on-surface/5">
+              <div>
+                <div class="flex items-center justify-between gap-gutter-md mb-gutter-lg">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-light-surface-container text-light-primary">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">deployed_code</span>
+                  </span>
+                  <span class="font-mono text-mono-md text-light-on-surface-variant">01 · SOFTWARE</span>
+                </div>
+                <header class="mb-gutter-md">
+                  <h3 class="font-headline text-headline-md text-light-on-surface mb-gutter-xs" data-design-text-token="headline-md">Custom operational software</h3>
+                  <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                    Internal operations portals, client dashboards, and domain-specific tools shaped around your team&#39;s real approval chains—never forcing your staff into generic templates.
+                  </p>
+                </header>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-md">
+                  <div class="rounded-lg bg-light-surface-container-low p-gutter-md">
+                    <p class="font-title text-title-md text-light-on-surface mb-gutter-xs">Legacy modernization</p>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Retire spreadsheet bottlenecks without halting daily operations.</p>
+                  </div>
+                  <div class="rounded-lg bg-light-surface-container-low p-gutter-md">
+                    <p class="font-title text-title-md text-light-on-surface mb-gutter-xs">Role-aware workspaces</p>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Tailored views for finance, ops, and leadership teams.</p>
+                  </div>
+                </div>
+              </div>
+              <footer class="mt-gutter-xl pt-gutter-md border-t border-light-outline-variant/40 flex items-center justify-between">
+                <a href="#book-demo" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+                  <span data-design-text-token="label-lg">Scope a software build</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <div class="flex flex-col gap-gutter-lg">
+              <article data-component-id="card-warm-bento" data-component-type="card" data-component-variant="action" class="flex-1 flex flex-col justify-between rounded-xl bg-surface-warm border border-outline-warm p-gutter-xl shadow-lg shadow-light-on-surface/5">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-md mb-gutter-md">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-peach-soft text-light-secondary">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_tree</span>
+                    </span>
+                    <span class="font-mono text-mono-md text-light-on-surface-variant">02 · AUTOMATION</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface-warm mb-gutter-xs" data-design-text-token="title-lg">Workflow &amp; API automation</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Connect ERP, CRM, billing, and warehouse systems with retry-safe pipelines, idempotent webhooks, and clear failure alerts.
+                  </p>
+                </div>
+                <footer class="mt-gutter-lg pt-gutter-md border-t border-outline-warm">
+                  <a href="#approach" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:underline">
+                    <span>See how integrations ship</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </footer>
+              </article>
+
+              <article data-component-id="card-compact-bento" data-component-type="card" data-component-variant="action" class="flex-1 flex flex-col justify-between rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 p-gutter-xl shadow-lg shadow-light-on-surface/5">
+                <div>
+                  <div class="flex items-center justify-between gap-gutter-md mb-gutter-md">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-light-surface-container text-light-primary">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+                    </span>
+                    <span class="font-mono text-mono-md text-light-on-surface-variant">03 · SECURITY</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface mb-gutter-xs" data-design-text-token="title-lg">Risk-prioritized security</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Harden authentication, tighten permissions, and audit critical data flows before new features ever reach production.
+                  </p>
+                </div>
+                <footer class="mt-gutter-lg pt-gutter-md border-t border-light-outline-variant/40">
+                  <a href="#security" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+                    <span>Review security posture</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </footer>
+              </article>
+            </div>
+
+            </div>
+            <aside class="hidden rounded-xl border border-outline-warm bg-surface-warm p-gutter-xl text-on-surface-warm shadow-sm lg:sticky lg:top-36 lg:block" aria-label="Typical project deliverable">
+              <div data-service-preview>
+                <p class="font-label text-label-lg text-light-secondary">Typical deliverable</p>
+                <h3 data-service-preview-title class="mt-gutter-sm font-headline text-headline-md">Operations workspace</h3>
+                <p data-service-preview-detail class="mt-gutter-md font-body text-body-md text-light-on-surface-variant">A role-based portal for requests, approvals, and reporting.</p>
+              </div>
+              <div class="service-reel" aria-hidden="true"><span></span></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Template Selector Section -->
+      <section id="templates" class="py-section-lg bg-light-surface-container-lowest border-t border-light-outline-variant/40">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-gutter-xl">
+            <div class="max-w-xl">
+              <span class="font-label text-label-lg text-light-primary-container block mb-gutter-sm">Template selector</span>
+              <h2 class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface text-balance">
+                Start from a proven system blueprint
+              </h2>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap items-center gap-gutter-xs shrink-0" role="tablist" aria-label="Filter templates by category">
+              <button type="button" role="tab" aria-selected="true" data-template-filter="all" class="rounded-full bg-light-primary-container text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">All blueprints</button>
+              <button type="button" role="tab" aria-selected="false" data-template-filter="software" class="rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">Software</button>
+              <button type="button" role="tab" aria-selected="false" data-template-filter="automation" class="rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">Automation</button>
+              <button type="button" role="tab" aria-selected="false" data-template-filter="security" class="rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">Security</button>
+            </div>
+          </div>
+
+          <!-- Template Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <button type="button" data-template-card="ops-portal" data-template-category="software" data-template-name="Operations &amp; Approval Portal" data-template-focus="software" aria-pressed="true" class="h-full text-left flex flex-col justify-between rounded-xl bg-surface-warm border-2 border-light-primary p-gutter-xl shadow-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <div>
+                <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+                  <span class="font-mono text-mono-md text-light-primary">SOFTWARE</span>
+                  <span data-template-badge class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary-container text-light-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm">Selected</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface-warm mb-gutter-xs">Operations &amp; Approval Portal</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Centralize purchase approvals, vendor onboarding, and role-based audit logs in one internal workspace.</p>
+              </div>
+              <div class="mt-gutter-lg pt-gutter-md border-t border-outline-warm flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">3 weeks</span>
+                <span class="font-label text-label-md text-light-primary">Use blueprint →</span>
+              </div>
+            </button>
+
+            <button type="button" data-template-card="billing-sync" data-template-category="automation" data-template-name="CRM-to-Billing Pipeline" data-template-focus="automation" aria-pressed="false" class="h-full text-left flex flex-col justify-between rounded-xl bg-light-surface-container-low border-2 border-transparent hover:border-light-outline-variant p-gutter-xl shadow-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <div>
+                <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+                  <span class="font-mono text-mono-md text-light-secondary">AUTOMATION</span>
+                  <span data-template-badge class="hidden inline-flex items-center gap-gutter-xs rounded-full bg-light-primary-container text-light-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm">Selected</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-light-on-surface mb-gutter-xs">CRM-to-Billing Pipeline</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Sync closed deals, usage metering, and invoice reconciliation automatically with retry-safe webhooks.</p>
+              </div>
+              <div class="mt-gutter-lg pt-gutter-md border-t border-light-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">2 weeks</span>
+                <span class="font-label text-label-md text-light-primary">Use blueprint →</span>
+              </div>
+            </button>
+
+            <button type="button" data-template-card="access-hardening" data-template-category="security" data-template-name="SSO &amp; Access Hardening" data-template-focus="security" aria-pressed="false" class="h-full text-left flex flex-col justify-between rounded-xl bg-light-surface-container-low border-2 border-transparent hover:border-light-outline-variant p-gutter-xl shadow-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <div>
+                <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+                  <span class="font-mono text-mono-md text-light-primary">SECURITY</span>
+                  <span data-template-badge class="hidden inline-flex items-center gap-gutter-xs rounded-full bg-light-primary-container text-light-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm">Selected</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-light-on-surface mb-gutter-xs">SSO &amp; Access Hardening</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Roll out SAML/OIDC single sign-on, least-privilege RBAC policies, and automated secret scanning.</p>
+              </div>
+              <div class="mt-gutter-lg pt-gutter-md border-t border-light-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">10 days</span>
+                <span class="font-label text-label-md text-light-primary">Use blueprint →</span>
+              </div>
+            </button>
+
+          </div>
+
+          <!-- Selected Template Summary Bar -->
+          <div class="mt-gutter-lg rounded-xl bg-light-surface-container-low border border-light-outline-variant/40 px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">layers</span>
+              <span class="font-body text-body-md text-light-on-surface">
+                Active blueprint: <strong id="selected-template-label" class="font-title text-title-md text-light-on-surface">Operations &amp; Approval Portal</strong>
+              </span>
+            </div>
+            <a href="#book-demo" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline shrink-0">
+              <span>Customize this blueprint</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Section Customizer -->
+      <section id="customizer" class="py-section-lg bg-light-surface border-t border-light-outline-variant/40">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin">
+          <div class="max-w-2xl mb-gutter-xl">
+            <span class="font-label text-label-lg text-light-primary-container block mb-gutter-sm">Section customizer</span>
+            <h2 class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface mb-gutter-md text-balance">
+              Tailor which sections ship in your build
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Toggle individual system modules on or off to shape your scope before booking a working session.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Left: Toggleable Section Modules -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-sm" id="customizer-list">
+              <label class="flex items-center justify-between gap-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 p-gutter-lg cursor-pointer hover:border-light-primary/40 transition-colors duration-state-change">
+                <div class="flex items-start gap-gutter-md">
+                  <input type="checkbox" checked data-section-toggle="approval-matrix" data-section-label="Approval Workflow Matrix" data-section-days="5" class="mt-1 w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                  <div>
+                    <span class="font-title text-title-md text-light-on-surface block">Approval Workflow Matrix</span>
+                    <span class="font-body text-body-md text-light-on-surface-variant">Multi-step sign-offs with role thresholds and escalation rules.</span>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums shrink-0">+5d</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 p-gutter-lg cursor-pointer hover:border-light-primary/40 transition-colors duration-state-change">
+                <div class="flex items-start gap-gutter-md">
+                  <input type="checkbox" checked data-section-toggle="audit-trail" data-section-label="Immutable Audit Feed" data-section-days="3" class="mt-1 w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                  <div>
+                    <span class="font-title text-title-md text-light-on-surface block">Immutable Audit Feed</span>
+                    <span class="font-body text-body-md text-light-on-surface-variant">Timestamped record of every user action, export, and API change.</span>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums shrink-0">+3d</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 p-gutter-lg cursor-pointer hover:border-light-primary/40 transition-colors duration-state-change">
+                <div class="flex items-start gap-gutter-md">
+                  <input type="checkbox" checked data-section-toggle="erp-bridge" data-section-label="ERP &amp; Billing Webhook Bridge" data-section-days="4" class="mt-1 w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                  <div>
+                    <span class="font-title text-title-md text-light-on-surface block">ERP &amp; Billing Webhook Bridge</span>
+                    <span class="font-body text-body-md text-light-on-surface-variant">Retry-safe sync between CRM deals, invoices, and ledger entries.</span>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums shrink-0">+4d</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 p-gutter-lg cursor-pointer hover:border-light-primary/40 transition-colors duration-state-change">
+                <div class="flex items-start gap-gutter-md">
+                  <input type="checkbox" data-section-toggle="sso-gate" data-section-label="SAML / OIDC Single Sign-On" data-section-days="3" class="mt-1 w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                  <div>
+                    <span class="font-title text-title-md text-light-on-surface block">SAML / OIDC Single Sign-On</span>
+                    <span class="font-body text-body-md text-light-on-surface-variant">Enterprise identity provider integration with SCIM provisioning.</span>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums shrink-0">+3d</span>
+              </label>
+            </div>
+
+            <!-- Right: Live Customizer Summary Card -->
+            <div class="lg:col-span-5">
+              <aside class="rounded-xl bg-surface-warm border border-outline-warm p-gutter-xl shadow-xl shadow-light-on-surface/5">
+                <div class="flex items-center justify-between gap-gutter-md pb-gutter-md mb-gutter-md border-b border-outline-warm">
+                  <div>
+                    <span class="font-label text-label-sm text-light-primary block mb-gutter-xs">Custom scope</span>
+                    <h3 class="font-headline text-headline-md text-on-surface-warm">Included Sections</h3>
+                  </div>
+                  <span id="customizer-count-badge" class="inline-flex items-center rounded-full bg-light-primary-container text-light-on-primary px-gutter-md py-gutter-xs font-mono text-mono-md tabular-nums shrink-0">3 active</span>
+                </div>
+
+                <ul id="customizer-preview-list" class="flex flex-col gap-gutter-sm mb-gutter-lg">
+                  <li class="flex items-center justify-between gap-gutter-sm font-body text-body-md text-on-surface-warm">
+                    <span class="flex items-center gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                      <span>Approval Workflow Matrix</span>
+                    </span>
+                    <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">5d</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-gutter-sm font-body text-body-md text-on-surface-warm">
+                    <span class="flex items-center gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                      <span>Immutable Audit Feed</span>
+                    </span>
+                    <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">3d</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-gutter-sm font-body text-body-md text-on-surface-warm">
+                    <span class="flex items-center gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                      <span>ERP &amp; Billing Webhook Bridge</span>
+                    </span>
+                    <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">4d</span>
+                  </li>
+                </ul>
+
+                <div class="pt-gutter-md border-t border-outline-warm flex items-center justify-between gap-gutter-md mb-gutter-lg">
+                  <span class="font-label text-label-md text-light-on-surface-variant">Estimated build window</span>
+                  <span id="customizer-total-days" class="font-display text-title-lg text-on-surface-warm tabular-nums">12 days</span>
+                </div>
+
+                <a href="#book-demo" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-accent-orange px-gutter-lg py-gutter-md font-label text-label-lg text-on-accent-orange shadow-lg shadow-accent-orange/30 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                  <span>Lock scope &amp; book demo</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+                </a>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Approach Section -->
+      <section id="approach" class="py-section-lg bg-light-surface-container-low/60 border-y border-light-outline-variant/40">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin">
+          <div class="max-w-2xl mb-gutter-xl">
+            <div class="flex items-center gap-gutter-sm mb-gutter-sm">
+              <span class="font-label text-label-lg text-light-primary-container">Our approach</span>
+              <span class="font-label text-label-lg text-light-primary-container">Our approach</span>
+            </div>
+            <h2 class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface mb-gutter-md text-balance">
+              Predictable delivery from scope to release
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Inspect what happens at each stage of a Zodooo engagement—no black boxes, no surprise rewrites.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Stage Selector -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-sm" role="tablist" aria-label="Delivery stages">
+              <button type="button" role="tab" aria-selected="true" data-stage-tab="define" class="text-left rounded-xl bg-surface-warm border border-outline-warm p-gutter-lg shadow-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <div class="flex items-center justify-between gap-gutter-md mb-gutter-xs">
+                  <span class="font-title text-title-md text-on-surface-warm">1. Define the work</span>
+                  <span class="font-mono text-mono-md text-light-primary">Week 1</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-balance">Map your current workflow and agree on scope and priorities.</p>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" data-stage-tab="build" class="text-left rounded-xl bg-light-surface-container-lowest/80 border border-light-outline-variant/40 p-gutter-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <div class="flex items-center justify-between gap-gutter-md mb-gutter-xs">
+                  <span class="font-title text-title-md text-light-on-surface">2. Build into your workflow</span>
+                  <span class="font-mono text-mono-md text-light-on-surface-variant">Weeks 2–4</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-balance">Develop the software, integrations, and automations your team needs.</p>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" data-stage-tab="test" class="text-left rounded-xl bg-light-surface-container-lowest/80 border border-light-outline-variant/40 p-gutter-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <div class="flex items-center justify-between gap-gutter-md mb-gutter-xs">
+                  <span class="font-title text-title-md text-light-on-surface">3. Test before release</span>
+                  <span class="font-mono text-mono-md text-light-on-surface-variant">Pre-launch</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-balance">Check critical workflows and prioritize security fixes by risk.</p>
+              </button>
+            </div>
+
+            <!-- Stage Detail Panel -->
+            <div class="relative isolate overflow-hidden rounded-xl lg:col-span-7">
+              <div id="stage-panel-define" data-stage-panel="define" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 p-gutter-xl shadow-lg shadow-light-on-surface/5">
+                <div class="flex items-center justify-between gap-gutter-md pb-gutter-md mb-gutter-lg border-b border-light-outline-variant/40">
+                  <div>
+                    <span class="font-label text-label-sm text-light-primary block mb-gutter-xs">Stage 01 Deliverable</span>
+                    <h3 class="font-headline text-headline-md text-light-on-surface">Architecture Brief</h3>
+                  </div>
+                  <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container px-gutter-md py-gutter-xs font-mono text-mono-md text-light-primary shrink-0">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">description</span>
+                    <span>Fixed scope</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-lg text-light-on-surface-variant mb-gutter-lg text-pretty">
+                  We shadow the operators actually using your tools, trace where data stalls or breaks, and deliver a concrete system blueprint with clear milestones before writing production code.
+                </p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-md text-light-on-surface">End-to-end bottleneck audit across existing tools</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-md text-light-on-surface">Data schema &amp; API contract specification</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-md text-light-on-surface">Prioritized release sequence with risk scores</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-md text-light-on-surface">Transparent timeline and ownership map</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div id="stage-panel-build" data-stage-panel="build" class="hidden rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 p-gutter-xl shadow-lg shadow-light-on-surface/5">
+                <div class="flex items-center justify-between gap-gutter-md pb-gutter-md mb-gutter-lg border-b border-light-outline-variant/40">
+                  <div>
+                    <span class="font-label text-label-sm text-light-primary block mb-gutter-xs">Stage 02 Deliverable</span>
+                    <h3 class="font-headline text-headline-md text-light-on-surface">Staged Integrations</h3>
+                  </div>
+                  <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container px-gutter-md py-gutter-xs font-mono text-mono-md text-light-primary shrink-0">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">integration_instructions</span>
+                    <span>Weekly demos</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-lg text-light-on-surface-variant mb-gutter-lg text-pretty">
+                  Every module ships into a staging environment mirrored against your real data formats so your team tests actual workflows early—not static slide decks.
+                </p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-md text-light-on-surface">Idempotent API syncs with dead-letter queues</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-md text-light-on-surface">Clean internal UI built for speed and clarity</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-md text-light-on-surface">Structured logging and alerting from day one</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-md text-light-on-surface">Zero-downtime migration scripts</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div id="stage-panel-test" data-stage-panel="test" class="hidden rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 p-gutter-xl shadow-lg shadow-light-on-surface/5">
+                <div class="flex items-center justify-between gap-gutter-md pb-gutter-md mb-gutter-lg border-b border-light-outline-variant/40">
+                  <div>
+                    <span class="font-label text-label-sm text-light-primary block mb-gutter-xs">Stage 03 Deliverable</span>
+                    <h3 class="font-headline text-headline-md text-light-on-surface">Release Sign-off</h3>
+                  </div>
+                  <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container px-gutter-md py-gutter-xs font-mono text-mono-md text-light-primary shrink-0">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">shield</span>
+                    <span>Risk-verified</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-lg text-light-on-surface-variant mb-gutter-lg text-pretty">
+                  Before cutover, we run end-to-end failure drills, verify role permissions, and remediate security findings by operational impact—leaving your team with full runbooks.
+                </p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-md text-light-on-surface">Automated regression suite on critical paths</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-md text-light-on-surface">Permission boundary &amp; RBAC verification</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-md text-light-on-surface">One-click rollback &amp; incident runbook</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-light-primary mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-md text-light-on-surface">Operator training and clean code handover</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security Section -->
+      <section id="security" class="py-section-lg bg-light-surface">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <div>
+                <span class="font-label text-label-lg text-light-primary-container block mb-gutter-sm">Security by design</span>
+                <h2 class="font-display text-display-md-mobile lg:text-display-md text-light-on-surface mb-gutter-md text-balance">
+                  Security fixes prioritized by real operational risk
+                </h2>
+                <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                  Growing teams rarely have time for noisy checklists. We focus on the controls that protect customer data, financial workflows, and production uptime.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-light-surface-container text-light-primary shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+                  </span>
+                  <div>
+                    <h3 class="font-title text-title-md text-light-on-surface">Least-privilege access &amp; SSO</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Enforce scoped API tokens, SAML/OIDC sign-in, and granular role boundaries across internal apps.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-gutter-md">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-light-surface-container text-light-primary shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+                  </span>
+                  <div>
+                    <h3 class="font-title text-title-md text-light-on-surface">Immutable audit trails</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Track every state change, approval, and automated sync with tamper-evident timestamps.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-gutter-md">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-light-surface-container text-light-primary shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+                  </span>
+                  <div>
+                    <h3 class="font-title text-title-md text-light-on-surface">Pre-release threat checks</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Catch exposed secrets, injection vectors, and misconfigured webhooks before code merges.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Security Posture Card -->
+            <div class="lg:col-span-6">
+              <div class="release-gate rounded-xl bg-light-inverse-surface text-light-inverse-on-surface p-gutter-xl shadow-xl">
+                <svg class="gate-grid" aria-hidden="true" width="100%" height="100%">
+                  <defs><pattern id="gate-tiles" width="1" height="1" patternUnits="userSpaceOnUse" patternTransform="matrix(34 12 -20 18 0 0)"><path d="M0 1V0H1" fill="none" stroke="currentColor" stroke-width=".045"/></pattern></defs>
+                  <rect width="100%" height="100%" fill="url(#gate-tiles)"/>
+                  <g data-gate-plane transform="matrix(34 12 -20 18 0 0)"><rect data-gate-tile width="1" height="1"/></g>
+                </svg>
+                <div class="flex items-center justify-between gap-gutter-md pb-gutter-md mb-gutter-lg border-b border-dark-outline-variant">
+                  <div>
+                    <span class="font-mono text-mono-md text-light-inverse-primary block">RELEASE GATE // v4.2</span>
+                    <h3 class="font-headline text-title-lg text-light-inverse-on-surface">Release Gate Checks</h3>
+                  </div>
+                  <span class="gate-status relative inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-xs font-label text-label-sm text-white shrink-0">
+                    
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+                    <span>All checks passed</span>
+                  </span>
+                </div>
+
+                <div class="gate-checks flex flex-col gap-gutter-md font-mono text-mono-md">
+                  <div class="flex items-center justify-between gap-gutter-md rounded-lg bg-dark-surface-container p-gutter-md">
+                    <span class="text-light-inverse-on-surface">RBAC &amp; tenant isolation</span>
+                    <span class="text-light-inverse-primary tabular-nums">100% verified</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-md rounded-lg bg-dark-surface-container p-gutter-md">
+                    <span class="text-light-inverse-on-surface">Encryption (TLS 1.3 / AES-256)</span>
+                    <span class="text-light-inverse-primary tabular-nums">Enforced</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-md rounded-lg bg-dark-surface-container p-gutter-md">
+                    <span class="text-light-inverse-on-surface">Webhook signature validation</span>
+                    <span class="text-light-inverse-primary tabular-nums">HMAC-SHA256</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-md rounded-lg bg-dark-surface-container p-gutter-md">
+                    <span class="text-light-inverse-on-surface">Critical workflow failover</span>
+                    <span class="text-light-inverse-primary tabular-nums">&lt; 30s recovery</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Book a Demo / Contact CTA Section -->
+      <section aria-labelledby="testimonial-heading" class="py-section-lg">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin">
+          <h2 id="testimonial-heading" class="font-display text-display-md-mobile lg:text-display-md">Sample testimonials</h2>
+          <div id="testimonial-root"></div>
+        </div>
+      </section>
+
+      <section id="book-demo" class="py-section-lg">
+        <div id="contact" class="max-w-5xl mx-auto px-gutter-md sm:px-page-margin">
+          <div class="relative isolate overflow-hidden rounded-xl booking-sky border border-slate-700 p-gutter-xl sm:p-section shadow-xl shadow-light-on-surface/5">
+            <div id="booking-meteors" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+            <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+              <div class="lg:col-span-6">
+                <span class="font-label text-label-lg text-indigo-200 block mb-gutter-sm">Get started</span>
+                <h2 class="font-display text-display-md-mobile lg:text-display-md text-white mb-gutter-md text-balance">
+                  Ready to build around how you operate?
+                </h2>
+                <p class="font-body text-body-lg text-slate-300 text-pretty">
+                  Book a 30-minute working session with a Zodooo systems lead. Bring a messy workflow—we will map the scope and next steps together.
+                </p>
+              </div>
+
+              <div class="lg:col-span-6">
+                <form id="demo-form" class="flex flex-col gap-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 p-gutter-lg shadow-sm">
+                  <div>
+                    <label for="work-email" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Work email</label>
+                    <input id="work-email" type="email" required placeholder="you@company.com" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-light-primary">
+                  </div>
+                  <div>
+                    <label for="focus-area" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Primary focus</label>
+                    <select id="focus-area" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                      <option value="software">Custom operational software</option>
+                      <option value="automation">Workflow &amp; API automation</option>
+                      <option value="security">Security review &amp; hardening</option>
+                    </select>
+                  </div>
+                  <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-accent-orange px-gutter-lg py-gutter-md font-label text-label-lg text-on-accent-orange shadow-lg shadow-accent-orange/30 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                    <span data-design-text-token="label-lg">Book a demo</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+                  </button>
+                  <p id="demo-confirmation" class="hidden font-body text-body-md text-success text-center pt-gutter-xs">
+                    Send the draft from your email app to finish requesting a demo.
+                  </p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant/40 bg-light-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-DEFAULT bg-light-primary-container text-light-on-primary font-display text-label-md">Z</span>
+          <span class="font-display text-title-md text-light-on-surface">Zodooo</span>
+          <span class="font-body text-body-md text-light-on-surface-variant">· Software, Automation &amp; Security</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg font-label text-label-md text-light-on-surface-variant">
+          <a href="#services" class="hover:text-light-on-surface transition-colors duration-state-change">Services</a>
+          <a href="#approach" class="hover:text-light-on-surface transition-colors duration-state-change">Approach</a>
+          <a href="#security" class="hover:text-light-on-surface transition-colors duration-state-change">Security</a>
+          <a href="mailto:hello@zodooo.com" class="hover:text-light-on-surface transition-colors duration-state-change">hello@zodooo.com</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (() => {
+      const track = document.querySelector('[data-service-track]');
+      const preview = document.querySelector('[data-service-preview]');
+      if (!track || !preview) return;
+
+      const cards = [...track.querySelectorAll('article')];
+      const title = preview.querySelector('[data-service-preview-title]');
+      const detail = preview.querySelector('[data-service-preview-detail]');
+      const deliverables = [
+        ['Operations workspace', 'A role-based portal for requests, approvals, and reporting.'],
+        ['Connected workflow', 'An integration that syncs records, retries failed jobs, and alerts your team.'],
+        ['Remediation plan', 'A prioritized list of findings with suggested fixes and validation steps.'],
+      ];
+      const desktop = matchMedia('(min-width: 1024px)');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      cards.forEach((card, index) => {
+        const summary = document.createElement('p');
+        summary.className = 'mt-gutter-md border-t border-outline-warm pt-gutter-md font-body text-body-md lg:hidden';
+        summary.textContent = deliverables[index].join(' - ');
+        card.querySelector('footer').before(summary);
+      });
+      let active = 0;
+      let frame = 0;
+      let animation;
+
+      const update = () => {
+        frame = 0;
+        if (!desktop.matches) return;
+        const marker = Math.max(160, window.innerHeight * 0.42);
+        let next = 0;
+        cards.forEach((card, index) => {
+          if (card.getBoundingClientRect().top <= marker) next = index;
+        });
+        if (next === active) return;
+
+        active = next;
+        preview.parentElement.style.setProperty("--service-progress", (next + 1) / cards.length);
+        [title.textContent, detail.textContent] = deliverables[next];
+        animation?.cancel();
+        if (!reducedMotion.matches) {
+          animation = preview.animate(
+            [{ opacity: 0.2, transform: 'translateY(18px) scale(.98)' }, { opacity: 1, transform: 'translateY(0)' }],
+            { duration: 460, easing: 'cubic-bezier(.22,1,.36,1)' }
+          );
+        }
+      };
+
+      const schedule = () => {
+        if (!frame) frame = requestAnimationFrame(update);
+      };
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule);
+      schedule();
+    })();
+    (function () {
+      var tabs = document.querySelectorAll('[data-stage-tab]');
+      var panels = document.querySelectorAll('[data-stage-panel]');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-stage-tab');
+          tabs.forEach(function (t) {
+            var active = t.getAttribute('data-stage-tab') === target;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) {
+              t.classList.remove('bg-light-surface-container-lowest/80', 'border-light-outline-variant/40');
+              t.classList.add('bg-surface-warm', 'border-outline-warm', 'shadow-md');
+            } else {
+              t.classList.remove('bg-surface-warm', 'border-outline-warm', 'shadow-md');
+              t.classList.add('bg-light-surface-container-lowest/80', 'border-light-outline-variant/40');
+            }
+          });
+          panels.forEach(function (p) {
+            if (p.getAttribute('data-stage-panel') === target) {
+              p.classList.remove('hidden');
+            } else {
+              p.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      var form = document.getElementById('demo-form');
+      var confirmation = document.getElementById('demo-confirmation');
+      if (form && confirmation) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const email = document.getElementById('work-email').value;
+          const focus = document.getElementById('focus-area').selectedOptions[0].textContent;
+          const body = encodeURIComponent('Work email: ' + email + '\nPrimary focus: ' + focus);
+          confirmation.classList.remove('hidden');
+          window.location.href = 'mailto:hello@zodooo.com?subject=Zodooo%20demo%20request&body=' + body;
+        });
+      }
+
+      var navLinks = document.querySelectorAll('[data-nav-link]');
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          navLinks.forEach(function (item) {
+            item.classList.remove('bg-light-primary-container', 'text-light-on-primary');
+            item.classList.add('text-light-on-surface-variant');
+          });
+          link.classList.add('bg-light-primary-container', 'text-light-on-primary');
+          link.classList.remove('text-light-on-surface-variant');
+        });
+      });
+
+      // Interactive Template Selector
+      var filterTabs = document.querySelectorAll('[data-template-filter]');
+      var templateCards = document.querySelectorAll('[data-template-card]');
+      var selectedLabel = document.getElementById('selected-template-label');
+      var focusSelect = document.getElementById('focus-area');
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-template-filter');
+          filterTabs.forEach(function (t) {
+            var active = t.getAttribute('data-template-filter') === filter;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) {
+              t.classList.remove('bg-light-surface-container-low', 'text-light-on-surface-variant');
+              t.classList.add('bg-light-primary-container', 'text-light-on-primary');
+            } else {
+              t.classList.remove('bg-light-primary-container', 'text-light-on-primary');
+              t.classList.add('bg-light-surface-container-low', 'text-light-on-surface-variant');
+            }
+          });
+          templateCards.forEach(function (card) {
+            var cat = card.getAttribute('data-template-category');
+            if (filter === 'all' || cat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      templateCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          var id = card.getAttribute('data-template-card');
+          var name = card.getAttribute('data-template-name');
+          var focus = card.getAttribute('data-template-focus');
+          templateCards.forEach(function (c) {
+            var active = c.getAttribute('data-template-card') === id;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            var badge = c.querySelector('[data-template-badge]');
+            if (active) {
+              c.classList.remove('bg-light-surface-container-low', 'border-transparent', 'shadow-sm');
+              c.classList.add('bg-surface-warm', 'border-light-primary', 'shadow-md');
+              if (badge) badge.classList.remove('hidden');
+            } else {
+              c.classList.remove('bg-surface-warm', 'border-light-primary', 'shadow-md');
+              c.classList.add('bg-light-surface-container-low', 'border-transparent', 'shadow-sm');
+              if (badge) badge.classList.add('hidden');
+            }
+          });
+          if (selectedLabel && name) selectedLabel.textContent = name;
+          if (focusSelect && focus) focusSelect.value = focus;
+        });
+      });
+
+      // Interactive Section Customizer
+      var sectionToggles = document.querySelectorAll('[data-section-toggle]');
+      var previewList = document.getElementById('customizer-preview-list');
+      var countBadge = document.getElementById('customizer-count-badge');
+      var totalDaysEl = document.getElementById('customizer-total-days');
+
+      function updateCustomizerSummary() {
+        if (!previewList || !countBadge || !totalDaysEl) return;
+        var activeCount = 0;
+        var totalDays = 0;
+        var html = '';
+
+        sectionToggles.forEach(function (cb) {
+          if (cb.checked) {
+            activeCount += 1;
+            var days = parseInt(cb.getAttribute('data-section-days') || '0', 10);
+            var label = cb.getAttribute('data-section-label') || '';
+            totalDays += days;
+            html +=
+              '<li class="flex items-center justify-between gap-gutter-sm font-body text-body-md text-on-surface-warm">' +
+              '<span class="flex items-center gap-gutter-sm">' +
+              '<span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>' +
+              '<span>' + label + '</span>' +
+              '</span>' +
+              '<span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">' + days + 'd</span>' +
+              '</li>';
+          }
+        });
+
+        if (activeCount === 0) {
+          html = '<li class="font-body text-body-md text-light-on-surface-variant">Select at least one module to build a scope.</li>';
+        }
+        previewList.innerHTML = html;
+        countBadge.textContent = activeCount + ' active';
+        totalDaysEl.textContent = totalDays + ' days';
+      }
+
+      sectionToggles.forEach(function (cb) {
+        cb.addEventListener('change', updateCustomizerSummary);
+      });
+
+      // Panel swap micro-animation helper
+      function triggerSwap(el) {
+        if (!el) return;
+        el.classList.remove('motion-swap');
+        void el.offsetWidth;
+        el.classList.add('motion-swap');
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-stage-tab');
+          triggerSwap(document.querySelector('[data-stage-panel="' + target + '"]'));
+        });
+      });
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          templateCards.forEach(function (card) {
+            if (!card.classList.contains('hidden')) triggerSwap(card);
+          });
+        });
+      });
+
+      sectionToggles.forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          triggerSwap(previewList);
+        });
+      });
+
+
+    })();
+  </script>
+
+
+
+<div id="page-lens" aria-hidden="true"><div class="page-lens-handle"><div id="page-glass-surface" class="size-full"></div></div></div>
+</body></html>
