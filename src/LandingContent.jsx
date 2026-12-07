@@ -9,6 +9,7 @@ import ReflectiveCard from './components/ReflectiveCard.jsx'
 import SplitPanelFaq from './components/SplitPanelFaq.jsx'
 import { useLayoutEffect } from 'react'
 import { gsap } from 'gsap'
+import { Compass, Layers, MousePointer2, MessagesSquare, Gem, Globe } from 'lucide-react'
 import Folder from './components/Folder.jsx'
 import FluidGlass from './components/FluidGlass.jsx'
 import copy from './landing-copy.json'
@@ -75,34 +76,31 @@ function Enquiry({ demo, productPreview, service, invitation = false }) {
   </>
 }
 
+const reasonIcons = [Compass, Layers, MousePointer2, MessagesSquare, Gem, Globe]
+
 function Reasons() {
   const stage = useRef(null)
   const mobileRun = useRef(null)
-  const [activeReason, setActiveReason] = useState(0)
   const [front, setFront] = useState(null)
   useLayoutEffect(() => {
     const media = gsap.matchMedia()
-    media.add({ mobile: '(max-width: 760px) and (orientation: portrait)', reduced: '(prefers-reduced-motion: reduce)' }, context => {
-      if (!context.conditions.mobile) return
-      const card = mobileRun.current.firstElementChild
-      const total = copy.reasons.length
-      const timeline = gsap.timeline({ scrollTrigger: {
-        trigger: mobileRun.current, start: 'top 110px',
-        end: () => '+=' + (mobileRun.current.offsetHeight - card.offsetHeight),
-        invalidateOnRefresh: true,
-        scrub: true,
-        onUpdate: self => setActiveReason(Math.min(total - 1, Math.floor(self.progress * total))),
-        onLeaveBack: () => setActiveReason(0),
-        onLeave: () => setActiveReason(copy.reasons.length - 1)
-      } })
-      timeline.to({}, { duration: total })
-      if (!context.conditions.reduced) {
-        for (let index = 1; index < total; index++) {
-          timeline.to(card, { xPercent: -7, scale: .96, opacity: 0, duration: .23, ease: 'power1.in' }, index - .23)
-          timeline.set(card, { xPercent: 8 }, index)
-          timeline.to(card, { xPercent: 0, scale: 1, opacity: 1, duration: .28, ease: 'power2.out' }, index)
-        }
+    media.add('(max-width:760px) and (orientation:portrait) and (min-height:540px) and (prefers-reduced-motion:no-preference)', () => {
+      const slots = Array.from(mobileRun.current.children)
+      for (const slot of slots) {
+        const entrance = gsap.timeline({scrollTrigger: {
+          trigger: slot, start: 'top bottom', end: 'top 42%', scrub: true
+        }})
+        entrance.from(slot.querySelector('.reason-emblem'), {rotation: -8, y: 6, ease: 'power1.out'}, 0)
+          .from(slot.querySelector('.reason-rule'), {scaleX: .12, transformOrigin: 'left', ease: 'none'}, 0)
       }
+      slots.slice(1).forEach((slot, index) => {
+        gsap.to(slots[index].firstElementChild, {
+          scale: .94, rotationX: -6, transformPerspective: 800, transformOrigin: 'center top',
+          ease: 'none', scrollTrigger: {
+            trigger: slot, start: 'top 55%', end: () => 'top ' + getComputedStyle(slot).top, scrub: true
+          }
+        })
+      })
     })
     media.add('(min-width: 761px) and (min-height: 560px) and (prefers-reduced-motion: no-preference), (orientation: landscape) and (min-width: 601px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)', () => {
       const cards = stage.current.querySelectorAll('button')
@@ -125,11 +123,19 @@ function Reasons() {
   return <section className="reason-cascade" aria-labelledby="why-title">
     <h2 id="why-title">{copy.why}</h2>
     <p>{copy.whyIntro}</p>
-    <div ref={mobileRun} className="mobile-reasons">
-      <article>
-        <small>{String(activeReason + 1).padStart(2,'0')} / {String(copy.reasons.length).padStart(2,'0')}</small>
-        <div key={activeReason}><h3>{copy.reasons[activeReason].title}</h3><p>{copy.reasons[activeReason].description}</p></div>
-      </article>
+    <div className="mobile-reasons" ref={mobileRun}>
+      {copy.reasons.map(({title, description}, index) => {
+        const Icon = reasonIcons[index] ?? Compass
+        return <div key={title} className="reason-leaf" style={{'--lip': index * 4 + 'px'}}><article>
+          <div className="reason-mast">
+            <span className="reason-emblem" aria-hidden="true"><Icon size={26} strokeWidth={1.6}/></span>
+            <small>{String(index + 1).padStart(2,'0')} / {String(copy.reasons.length).padStart(2,'0')}</small>
+          </div>
+          <h3>{title}</h3>
+          <span className="reason-rule" aria-hidden="true"/>
+          <p>{description}</p>
+        </article></div>
+      })}
     </div>
     <div ref={stage} className="cascade-run">
       <div className="cascade-stage">
@@ -240,29 +246,7 @@ function ServiceCards() {
 }
 function ProcessSection({ isDark }) {
   const reduced = useReducedMotion()
-  const mobileSteps = useRef(null)
-  const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 760px)').matches)
-  useLayoutEffect(() => {
-    const query = window.matchMedia('(max-width: 760px)')
-    const sync = () => setMobile(query.matches)
-    sync()
-    query.addEventListener('change', sync)
-    return () => query.removeEventListener('change', sync)
-  }, [])
-  useLayoutEffect(() => {
-    if (!mobile || reduced) return
-    const context = gsap.context(() => {
-      for (const [index, card] of Array.from(mobileSteps.current.children).entries()) {
-        gsap.from(card, {
-          y: 32, rotation: index % 2 ? 2 : -2, scale: .94, opacity: .55,
-          transformOrigin: 'center bottom', ease: 'power1.out',
-          scrollTrigger: { trigger: card, start: 'top bottom', end: 'center 73%', scrub: true }
-        })
-      }
-    }, mobileSteps)
-    return () => context.revert()
-  }, [mobile, reduced])
-  const folder = <div className="process-folder"><Folder size={mobile ? 0.55 : 1} label="Process" items={copy.steps} color="#7138EF" theme={isDark ? 'dark' : 'light'} /></div>
+  const folder = <div className="process-folder"><Folder label="Process" items={copy.steps} color="#7138EF" theme={isDark ? 'dark' : 'light'} /></div>
   const steps = copy.steps.map((step, index) => ({
     label: step.title + '. ' + step.description,
     content: <div className="process-step-face">
@@ -272,13 +256,7 @@ function ProcessSection({ isDark }) {
     </div>
   }))
   return <section id="process"><h2>{copy.process}</h2>
-    {mobile ? <div className="process-mobile">{folder}
-      <ol ref={mobileSteps}>{copy.steps.map((step, index) => <li key={step.title}>
-        <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-        <h3>{step.title.replace(/^\d+\.\s*/, '')}</h3>
-        <p>{step.description}</p>
-      </li>)}</ol>
-    </div> : reduced ? <div className="process-layout">{folder}<ol>{steps.map(step => <li key={step.label}>{step.label}</li>)}</ol></div> :
+    {reduced ? <div className="process-layout">{folder}<ol>{steps.map(step => <li key={step.label}>{step.label}</li>)}</ol></div> :
       <StepStack steps={steps} className="process-step-stack" marquee="Process" tint="#7138EF" length={4} aspect={1.12} bounce={0.45}>
         {folder}
       </StepStack>}

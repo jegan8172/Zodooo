@@ -229,12 +229,6 @@ button.uae-lens {display:block;width:100%;padding:0;border:0;cursor:pointer}
 #services [data-flat] > div:nth-child(2) {pointer-events:none}
 .process-step-stack [data-band] {font-size:clamp(5rem,12vw,12rem);font-weight:650;letter-spacing:-.06em;color:color-mix(in srgb,var(--brand-link) 15%,transparent)}
 .process-step-stack {container-type:inline-size}
-.process-mobile .process-folder {min-height:155px}
-.process-mobile ol {list-style:none;display:grid;gap:14px;margin:0;padding:0}
-.process-mobile li {padding:22px;border-radius:18px;border:1px solid color-mix(in srgb,var(--brand-link) 20%,transparent);background:var(--brand-surface)}
-.process-mobile li>span {color:var(--brand-link);font:600 .85rem monospace}
-.landing-copy .process-mobile h3 {margin:.7rem 0 .4rem;font-size:1.4rem;line-height:1.15}
-.landing-copy .process-mobile p {margin:0;font-size:1rem;line-height:1.55;color:var(--brand-body)}
 .process-step-stack .process-folder {position:absolute;left:25%;top:50%;transform:translate(-50%,-50%);z-index:2}
 .process-step-stack [data-deck] {left:66%}
 .process-step-face {height:100%;container-type:size;display:flex;flex-direction:column;justify-content:flex-end;padding:8%;border-radius:var(--radius);background:var(--step-bg,var(--brand-surface));color:var(--step-ink,inherit);border:1px solid color-mix(in srgb,currentColor 18%,transparent)}

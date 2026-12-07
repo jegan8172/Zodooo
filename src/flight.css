@@ -219,9 +219,26 @@
 .mobile-reasons {display:none}
 @media(max-width:760px) and (orientation:portrait) {
   .reason-cascade .cascade-run {display:none}
-  .mobile-reasons {display:block;height:calc(245svh + 260px);margin-top:24px}
-  .mobile-reasons article {position:sticky;top:110px;min-height:250px;padding:24px;border:1px solid color-mix(in srgb,var(--brand-link) 26%,transparent);border-radius:18px;background:var(--brand-surface);color:var(--brand-body)}
-  .mobile-reasons small {display:block;margin-bottom:22px;font:600 13px/1.2 monospace;color:var(--brand-link)}
-  .mobile-reasons h3 {font-size:clamp(25px,7vw,36px);line-height:1.08;letter-spacing:-.04em}
-  .mobile-reasons article p {font-size:17px;line-height:1.55;margin:12px 0 0}
+  .mobile-reasons {display:grid;grid-auto-rows:1fr;gap:18px;margin-top:16px;min-width:0;isolation:isolate}
+  .reason-leaf {--foil:#9256f7}
+  .reason-leaf:nth-child(2) {--foil:#e58a37}
+  .reason-leaf:nth-child(3) {--foil:#29a595}
+  .reason-leaf:nth-child(4) {--foil:#db6582}
+  .reason-leaf:nth-child(5) {--foil:#538ae3}
+  .reason-leaf:nth-child(6) {--foil:#a47bbf}
+  .mobile-reasons article {
+    display:flex;flex-direction:column;height:100%;padding:clamp(20px,5.5vw,32px);
+    background:var(--brand-surface);color:var(--brand-body);
+    border:1px solid color-mix(in srgb,var(--brand-body) 20%,var(--brand-surface));
+    border-top:4px solid var(--foil);border-radius:8px 8px 22px 8px;
+  }
+  .reason-mast {display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .reason-emblem {display:grid;place-items:center;width:48px;height:44px;border-radius:15px 15px 15px 3px;background:color-mix(in srgb,var(--foil) 20%,var(--brand-surface));color:color-mix(in srgb,var(--foil) 45%,var(--brand-body))}
+  .reason-rule {width:100%;height:1px;margin:16px 0;background:linear-gradient(90deg,var(--foil) 0 15%,color-mix(in srgb,var(--brand-body) 19%,transparent) 15%)}
+  @media(min-height:540px) and (prefers-reduced-motion:no-preference){
+    .reason-leaf {position:sticky;top:calc(104px + var(--lip))}
+  }
+  .mobile-reasons small {font:600 13px/1.2 monospace;letter-spacing:.06em;color:var(--brand-body)}
+  .mobile-reasons h3 {margin:0;text-wrap:balance;color:color-mix(in srgb,var(--brand-body) 65%,currentColor);font-size:clamp(25px,7vw,36px);line-height:1.08;letter-spacing:-.04em}
+  .mobile-reasons article p {font-size:17px;line-height:1.55;margin:0}
 }
