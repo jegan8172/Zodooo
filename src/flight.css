@@ -215,3 +215,17 @@
   #contact .work-invite-title { display: inline; font-size: clamp(1.65rem, 7vw, 2.3rem); }
   #contact .work-invite-title span + span::before { content: " "; }
 }
+
+.mobile-reasons {display:none}
+@media(max-width:760px) and (orientation:portrait) {
+  .reason-cascade .cascade-run {display:none}
+  .mobile-reasons {display:block;height:calc(245svh + 260px);margin-top:24px}
+  .mobile-reasons article {position:sticky;top:110px;min-height:250px;padding:24px;border:1px solid color-mix(in srgb,var(--brand-link) 26%,transparent);border-radius:18px;background:var(--brand-surface);color:var(--brand-body)}
+  .mobile-reasons small {display:block;margin-bottom:22px;font:600 13px/1.2 monospace;color:var(--brand-link)}
+  .mobile-reasons h3 {font-size:clamp(25px,7vw,36px);line-height:1.08;letter-spacing:-.04em}
+  .mobile-reasons article p {font-size:17px;line-height:1.55;margin:12px 0 0}
+  @media(prefers-reduced-motion:no-preference){
+    .mobile-reasons article>div {animation:reason-read .2s ease-out}
+    @keyframes reason-read {from{transform:translateY(4px);opacity:.6}}
+  }
+}

@@ -77,10 +77,23 @@ function Enquiry({ demo, productPreview, service, invitation = false }) {
 
 function Reasons() {
   const stage = useRef(null)
+  const mobileRun = useRef(null)
+  const [activeReason, setActiveReason] = useState(0)
   const [front, setFront] = useState(null)
   useLayoutEffect(() => {
     const media = gsap.matchMedia()
-    media.add('(min-width: 601px) and (min-height: 560px) and (prefers-reduced-motion: no-preference), (max-width: 600px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)', () => {
+    media.add('(max-width: 760px) and (orientation: portrait)', () => {
+      const card = mobileRun.current.firstElementChild
+      gsap.timeline({ scrollTrigger: {
+        trigger: mobileRun.current, start: 'top 110px',
+        end: () => '+=' + (mobileRun.current.offsetHeight - card.offsetHeight),
+        invalidateOnRefresh: true,
+        onUpdate: self => setActiveReason(Math.min(copy.reasons.length - 1, Math.floor(self.progress * copy.reasons.length))),
+        onLeaveBack: () => setActiveReason(0),
+        onLeave: () => setActiveReason(copy.reasons.length - 1)
+      } })
+    })
+    media.add('(min-width: 761px) and (min-height: 560px) and (prefers-reduced-motion: no-preference), (orientation: landscape) and (min-width: 601px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)', () => {
       const cards = stage.current.querySelectorAll('button')
       const timeline = gsap.timeline({
         scrollTrigger: {
@@ -101,6 +114,12 @@ function Reasons() {
   return <section className="reason-cascade" aria-labelledby="why-title">
     <h2 id="why-title">{copy.why}</h2>
     <p>{copy.whyIntro}</p>
+    <div ref={mobileRun} className="mobile-reasons">
+      <article>
+        <small>{String(activeReason + 1).padStart(2,'0')} / {String(copy.reasons.length).padStart(2,'0')}</small>
+        <div key={activeReason}><h3>{copy.reasons[activeReason].title}</h3><p>{copy.reasons[activeReason].description}</p></div>
+      </article>
+    </div>
     <div ref={stage} className="cascade-run">
       <div className="cascade-stage">
         <div className="cascade-caption" aria-hidden="true">Why choose<br/><span>Zodooo?</span></div>
@@ -210,7 +229,15 @@ function ServiceCards() {
 }
 function ProcessSection({ isDark }) {
   const reduced = useReducedMotion()
-  const folder = <div className="process-folder"><Folder label="Process" items={copy.steps} color="#7138EF" theme={isDark ? 'dark' : 'light'} /></div>
+  const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 760px)').matches)
+  useLayoutEffect(() => {
+    const query = window.matchMedia('(max-width: 760px)')
+    const sync = () => setMobile(query.matches)
+    sync()
+    query.addEventListener('change', sync)
+    return () => query.removeEventListener('change', sync)
+  }, [])
+  const folder = <div className="process-folder"><Folder size={mobile ? 0.55 : 1} label="Process" items={copy.steps} color="#7138EF" theme={isDark ? 'dark' : 'light'} /></div>
   const steps = copy.steps.map((step, index) => ({
     label: step.title + '. ' + step.description,
     content: <div className="process-step-face">
@@ -220,7 +247,13 @@ function ProcessSection({ isDark }) {
     </div>
   }))
   return <section id="process"><h2>{copy.process}</h2>
-    {reduced ? <div className="process-layout">{folder}<ol>{steps.map(step => <li key={step.label}>{step.label}</li>)}</ol></div> :
+    {mobile ? <div className="process-mobile">{folder}
+      <ol>{copy.steps.map((step, index) => <li key={step.title}>
+        <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <h3>{step.title.replace(/^\d+\.\s*/, '')}</h3>
+        <p>{step.description}</p>
+      </li>)}</ol>
+    </div> : reduced ? <div className="process-layout">{folder}<ol>{steps.map(step => <li key={step.label}>{step.label}</li>)}</ol></div> :
       <StepStack steps={steps} className="process-step-stack" marquee="Process" tint="#7138EF" length={4} aspect={1.12} bounce={0.45}>
         {folder}
       </StepStack>}
