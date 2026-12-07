@@ -237,6 +237,10 @@ button.uae-lens {display:block;width:100%;padding:0;border:0;cursor:pointer}
 .process-step-face p {font-size:4.8cqw;line-height:1.4;margin:.65em 0 0;color:var(--step-mute,var(--brand-body))}
 @container (min-width:801px) and (max-width:1199px){.process-step-stack .process-folder{transform:translate(-50%,-50%) scale(.72)}}
 @container (max-width:800px){.process-step-stack .process-folder{left:50%;top:21%;transform:translate(-50%,-50%) scale(.53)}.process-step-stack [data-deck]{left:50%;top:64%}}
+@media (max-width:760px) and (orientation:portrait) {
+  .process-step-stack .process-folder {top:max(150px,21%)}
+  .process-step-stack [data-deck] {top:max(64%,calc(230px + min(61.25cqw,313.6px)))}
+}
 .service-portfolio-card {position:relative;min-width:0}
 .service-portfolio-face {
   height:100%;container-type:inline-size;display:grid;grid-template-rows:minmax(0,1fr) auto auto;
