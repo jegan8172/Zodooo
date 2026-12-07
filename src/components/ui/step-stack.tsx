@@ -143,6 +143,12 @@ export function StepStack({ steps, marquee = "How It Works", length = 5, aspect 
       els.forEach((_, i) => {
         const goal = reduced ? 1 : clamp((P - FIRST - i * GAP) / RISE);
         const s = spring[i];
+        // Keep the phone deck in sync even when frames are dropped during a swipe.
+        if (W < 640) {
+          s.x = goal * goal * (3 - 2 * goal);
+          s.v = 0;
+          return;
+        }
         for (let q = 0; q < sub; q++) {
           const h = dt / sub;
           s.v += (k * (goal - s.x) - c * s.v) * h;
