@@ -57,3 +57,7 @@
 .specular-button--flat:hover { transform: none; box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--sb-tint) 86%, transparent); }
 
 .specular-button.navbar-demo { min-height: 3.25rem; padding-inline: 1.65rem; font-size: 1rem; }
+@media (min-width: 1120px) {
+  .specular-button.navbar-demo { min-height: 2.75rem; padding-inline: 1rem; font-size: .875rem; gap: .375rem; }
+  .navbar-demo svg { width: 15px; height: 15px; }
+}

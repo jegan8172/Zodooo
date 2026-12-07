@@ -1,0 +1,58 @@
+#home { --flight-accent:#6636df; background:radial-gradient(ellipse 48vw 48vh at 78% 53vh,#e7dcff,transparent),#fbf9ff }
+.dark #home { --flight-accent:#bb9cff; background:radial-gradient(ellipse 46vw 47vh at 78% 53vh,#291846,transparent),#070708 }
+#home .flight-rocket {z-index:1!important}
+.launch-stage,.landing-copy {position:relative;z-index:2}
+.launch-copy {min-height:100svh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(135px,18vh,210px) 5vw 6vh}
+.launch-label {font:600 .75rem/1.5 monospace;letter-spacing:.13em;text-transform:uppercase;margin-bottom:2rem;color:var(--flight-accent)}
+#home .launch-title {display:block;position:static;width:auto;max-width:none;height:auto;margin:0;text-align:left;font-size:clamp(42px,5.38vw,124px);font-weight:770;line-height:1.01;letter-spacing:-.068em;overflow:visible;transform:none}
+.launch-title span,.flight-statement span {display:block}
+.launch-title span:last-child {color:var(--flight-accent)}
+.launch-copy>p {max-width:45ch;font-size:clamp(17px,1.36vw,23px);line-height:1.5;margin-top:1.8rem}
+.launch-copy .hero-links {justify-content:flex-start}
+.launch-copy .hero-links a+a {border:0;text-decoration:underline;text-underline-offset:6px}
+.launch-showcase {padding:8vh 0 5vh}
+.flight-statement {font-weight:780;font-size:10vw;line-height:.97;letter-spacing:-.074em;padding:0 5vw 9vh}
+.flight-statement span:nth-child(2){text-align:center;color:var(--flight-accent)}
+.flight-statement span:last-child{text-align:right}
+#home .landing-copy {max-width:1700px;padding-inline:6vw}
+#home .landing-copy>section {padding-block:clamp(72px,11vh,160px)}
+#home .landing-copy>section>h2,#home .landing-copy>.editorial-section h2,#home .reason-showcase h2,#home .partner-feature h2 {font-size:clamp(36px,5.1vw,94px);line-height:.99;letter-spacing:-.06em;text-wrap:balance}
+#home .landing-copy>.editorial-section:first-child {min-height:78svh;align-items:center}
+#home .landing-copy>.editorial-section:first-child p {font-size:clamp(18px,1.5vw,25px);line-height:1.55}
+#home .landing-copy :is(#products,#contact){border:0;border-radius:0;background:transparent;padding-inline:0}
+#home .landing-copy #contact h2 {font-size:clamp(42px,6vw,110px);line-height:1;letter-spacing:-.06em}
+@media(max-width:799px){
+ .launch-copy {justify-content:flex-start;padding:120px 6vw 42svh;min-height:100svh}
+ #home .launch-title {font-size:8.1vw}
+ .launch-label{font-size:10px;margin-bottom:20px}
+ .launch-copy .hero-links {gap:4px;margin-top:16px}
+ .launch-copy .hero-links a {padding:11px 14px;font-size:14px}
+ .launch-showcase{padding-top:2vh}
+ .flight-statement{padding-bottom:3vh}
+}
+@media(prefers-reduced-motion:reduce){
+ .launch-copy{background:url(/rocket-fallback.svg) no-repeat 82% 55% / 32vw}
+ @media(max-width:799px){.launch-copy{background-position:center bottom;background-size:auto 36svh}}
+}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+ .flight-statement span,.landing-copy>section>h2 {animation:flight-type linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+ }
+}
+@keyframes flight-type {from{opacity:.32;translate:0 26px}to{opacity:1;translate:0 0}}
+
+/* One short, reversible scene with the three lines sharing a stage. */
+@media (prefers-reduced-motion:no-preference) {
+  .flight-sequence {height:185svh}
+  .flight-sequence .flight-statement {
+    position:sticky;top:0;height:100svh;display:grid;align-content:center;
+    padding:6vh 5vw 0;font-size:clamp(40px,9vw,176px);
+  }
+  .flight-sequence .flight-statement span {animation:none;transform-origin:left center;will-change:transform,opacity}
+  .flight-sequence .flight-statement span:last-child {transform-origin:right center}
+  @media(max-width:799px){
+    .flight-sequence {height:150svh}
+    .flight-sequence .flight-statement {font-size:10vw;line-height:1.12}
+  }
+}
+@media(max-width:799px){.launch-copy{padding-bottom:58svh}}

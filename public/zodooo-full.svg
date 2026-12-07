@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="282" viewBox="178 607 1380 282" fill="none">
+  <defs>
+    <linearGradient id="z"><stop stop-color="#7730ef"/><stop offset="1" stop-color="#386ff1"/></linearGradient>
+    <linearGradient id="fold"><stop stop-color="#7637ed"/><stop offset="1" stop-color="#333c9e"/></linearGradient>
+    <linearGradient id="fire" x2=".8" y2="1"><stop stop-color="#ff761a"/><stop offset="1" stop-color="#ffb329"/></linearGradient>
+  </defs>
+  <path fill="url(#fold)" d="M183 675q10-59 52-59h139l-48 59Z"/>
+  <path fill="url(#z)" d="M363 616h11c27 0 39 30 22 52L258 831q27-14 68-14h74q1 28 16 54H214c-29 0-40-29-24-52Z"/>
+  <g fill="#ff851a">
+    <circle cx="475" cy="634" r="22"/><circle cx="475" cy="692" r="30.5"/><circle cx="475" cy="774" r="46"/>
+    <path d="M423 782q4 18 15 30l-22 15q-1-19 7-45Zm104 0q8 26 7 45l-22-15q10-12 15-30Z"/>
+  </g>
+  <path fill="url(#fire)" d="M456 825q19 6 37 0 7 13 3 31l-5-6q-3 24-20 35 1-15-9-26l-4-12-1 11q-10-16-1-33Z"/>
+<g fill="#101010" transform="translate(661 658) scale(.68)"><path d="M0 0h168v31L49 121h124v31H0v-32l119-89H0Z"/><defs><rect id="o" x="0" y="16" width="155" height="120" rx="54" fill="none" stroke="#101010" stroke-width="32"/></defs><use href="#o" x="220"/><path d="M429 0h111q76 0 76 76t-76 76H429V55h33v65h78q43 0 43-44t-43-44H429Z"/><use href="#o" x="672"/><use href="#o" x="895"/><use href="#o" x="1118"/></g><text x="1090" y="837" text-anchor="middle" font-family="Arial,sans-serif" font-size="67" letter-spacing="7" textLength="810" lengthAdjust="spacingAndGlyphs" fill="#6936ec">Build Fast · Wow More</text></svg>
+

@@ -1,0 +1,63 @@
+.specular-button {
+  --sb-radius: 14px;
+  --sb-tint: #ff7a1a;
+  --sb-text: #fff;
+  --sb-x: 50%;
+  --sb-y: 50%;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--sb-tint) 72%, white);
+  border-radius: var(--sb-radius);
+  padding: 0 1.45rem;
+  min-height: 3rem;
+  color: var(--sb-text);
+  background: var(--sb-tint);
+  box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--sb-tint) 86%, transparent);
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, background .22s ease;
+}
+
+.specular-button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  opacity: .9;
+  background: radial-gradient(120px circle at var(--sb-x) var(--sb-y), rgba(255,255,255,.9) 0%, rgba(255,255,255,.26) 17%, transparent 49%);
+  mix-blend-mode: screen;
+  transition: opacity .2s ease;
+}
+
+.specular-button::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: calc(var(--sb-radius) - 1px);
+  background: linear-gradient(140deg, rgba(255,255,255,.16), transparent 34%, rgba(0,0,0,.12));
+  pointer-events: none;
+}
+
+.specular-button:hover { transform: translateY(-1px); box-shadow: 0 15px 30px -15px color-mix(in srgb, var(--sb-tint) 95%, transparent); }
+.specular-button:active { transform: translateY(0) scale(.98); }
+.specular-button:focus-visible { outline: 2px solid var(--sb-tint); outline-offset: 3px; }
+.specular-button:disabled { cursor: default; opacity: .55; transform: none; }
+.specular-button__label { position: relative; display: inline-flex; align-items: center; gap: inherit; white-space: nowrap; }
+.specular-button--compact { min-height: 2.75rem; padding: 0 1.15rem; }
+.specular-button--flat::before, .specular-button--flat::after { display: none; }
+.specular-button--flat:hover { transform: none; box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--sb-tint) 86%, transparent); }
+
+.specular-button.navbar-demo { min-height: 3.25rem; padding-inline: 1.65rem; font-size: 1rem; }
+@media (min-width: 1120px) {
+  .specular-button.navbar-demo { min-height: 2.75rem; padding-inline: 1rem; font-size: .875rem; gap: .375rem; }
+  .navbar-demo svg { width: 15px; height: 15px; }
+}

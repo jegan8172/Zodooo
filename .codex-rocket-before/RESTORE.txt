@@ -1,0 +1,1 @@
+Pre-redesign snapshot. On "revert", restore src/App.jsx, src/main.jsx and src/components/Rocket.jsx from the matching paths here, and remove the newly added src/flight.css. Preserve unrelated later edits. No other files were changed by this redesign. Rebuild after restoring.

@@ -1,0 +1,15 @@
+.product-ticket-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,264px);align-items:center;gap:clamp(24px,5vw,72px)}
+.demo-ticket-stage {width:min(100%,264px);aspect-ratio:264/356;perspective:900px;justify-self:center}
+.demo-ticket {position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;font:inherit;text-align:left;transform-style:preserve-3d;cursor:pointer;border-radius:24px}
+.ticket-face {position:absolute;inset:0;display:block;border-radius:inherit;overflow:hidden;backface-visibility:hidden;background:#10172b;color:white}
+.ticket-art,.ticket-glare,.ticket-ink {position:absolute;inset:0}
+.ticket-art {inset:-20px;background:linear-gradient(180deg,#10172b35,#10172b18 30%,#10172bf0 85%),url('/images/towers.jpg') center/cover;transform:translate(calc(var(--dx,0px)*.25),calc(var(--dy,0px)*.25))}
+.ticket-ink,.ticket-reverse {display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:24px}
+.ticket-ink {transform:translate(calc(var(--dx,0px)*.9),calc(var(--dy,0px)*.9))}
+.demo-ticket strong {font-size:clamp(32px,4vw,44px);line-height:.98;letter-spacing:-.04em}
+.ticket-ink strong {margin-top:auto;margin-bottom:18px}
+.demo-ticket small {font-weight:650}
+.ticket-glare {opacity:var(--glare,0);background:radial-gradient(240px circle at var(--gx,50%) var(--gy,30%),#ffffff38,transparent 60%);mix-blend-mode:screen}
+.ticket-reverse {background:#24345a;transform:rotateY(180deg);font-size:.9rem}
+.ticket-reverse small:first-child {color:#ffac71}
+@media(max-width:700px){.product-ticket-layout{grid-template-columns:1fr}.demo-ticket-stage{width:min(100%,240px)}}
