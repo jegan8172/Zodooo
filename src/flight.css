@@ -224,8 +224,4 @@
   .mobile-reasons small {display:block;margin-bottom:22px;font:600 13px/1.2 monospace;color:var(--brand-link)}
   .mobile-reasons h3 {font-size:clamp(25px,7vw,36px);line-height:1.08;letter-spacing:-.04em}
   .mobile-reasons article p {font-size:17px;line-height:1.55;margin:12px 0 0}
-  @media(prefers-reduced-motion:no-preference){
-    .mobile-reasons article>div {animation:reason-read .2s ease-out}
-    @keyframes reason-read {from{transform:translateY(4px);opacity:.6}}
-  }
 }

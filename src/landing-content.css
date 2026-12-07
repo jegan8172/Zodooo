@@ -235,12 +235,6 @@ button.uae-lens {display:block;width:100%;padding:0;border:0;cursor:pointer}
 .process-mobile li>span {color:var(--brand-link);font:600 .85rem monospace}
 .landing-copy .process-mobile h3 {margin:.7rem 0 .4rem;font-size:1.4rem;line-height:1.15}
 .landing-copy .process-mobile p {margin:0;font-size:1rem;line-height:1.55;color:var(--brand-body)}
-@supports (animation-timeline:view()) {
-  @media (prefers-reduced-motion:no-preference) {
-    .process-mobile li {animation:process-card-enter linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
-    @keyframes process-card-enter {from {transform:translateY(14px);opacity:.8} to {transform:none;opacity:1}}
-  }
-}
 .process-step-stack .process-folder {position:absolute;left:25%;top:50%;transform:translate(-50%,-50%);z-index:2}
 .process-step-stack [data-deck] {left:66%}
 .process-step-face {height:100%;container-type:size;display:flex;flex-direction:column;justify-content:flex-end;padding:8%;border-radius:var(--radius);background:var(--step-bg,var(--brand-surface));color:var(--step-ink,inherit);border:1px solid color-mix(in srgb,currentColor 18%,transparent)}

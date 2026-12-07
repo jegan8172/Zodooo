@@ -82,16 +82,27 @@ function Reasons() {
   const [front, setFront] = useState(null)
   useLayoutEffect(() => {
     const media = gsap.matchMedia()
-    media.add('(max-width: 760px) and (orientation: portrait)', () => {
+    media.add({ mobile: '(max-width: 760px) and (orientation: portrait)', reduced: '(prefers-reduced-motion: reduce)' }, context => {
+      if (!context.conditions.mobile) return
       const card = mobileRun.current.firstElementChild
-      gsap.timeline({ scrollTrigger: {
+      const total = copy.reasons.length
+      const timeline = gsap.timeline({ scrollTrigger: {
         trigger: mobileRun.current, start: 'top 110px',
         end: () => '+=' + (mobileRun.current.offsetHeight - card.offsetHeight),
         invalidateOnRefresh: true,
-        onUpdate: self => setActiveReason(Math.min(copy.reasons.length - 1, Math.floor(self.progress * copy.reasons.length))),
+        scrub: true,
+        onUpdate: self => setActiveReason(Math.min(total - 1, Math.floor(self.progress * total))),
         onLeaveBack: () => setActiveReason(0),
         onLeave: () => setActiveReason(copy.reasons.length - 1)
       } })
+      timeline.to({}, { duration: total })
+      if (!context.conditions.reduced) {
+        for (let index = 1; index < total; index++) {
+          timeline.to(card, { xPercent: -7, scale: .96, opacity: 0, duration: .23, ease: 'power1.in' }, index - .23)
+          timeline.set(card, { xPercent: 8 }, index)
+          timeline.to(card, { xPercent: 0, scale: 1, opacity: 1, duration: .28, ease: 'power2.out' }, index)
+        }
+      }
     })
     media.add('(min-width: 761px) and (min-height: 560px) and (prefers-reduced-motion: no-preference), (orientation: landscape) and (min-width: 601px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)', () => {
       const cards = stage.current.querySelectorAll('button')
@@ -229,6 +240,7 @@ function ServiceCards() {
 }
 function ProcessSection({ isDark }) {
   const reduced = useReducedMotion()
+  const mobileSteps = useRef(null)
   const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 760px)').matches)
   useLayoutEffect(() => {
     const query = window.matchMedia('(max-width: 760px)')
@@ -237,6 +249,19 @@ function ProcessSection({ isDark }) {
     query.addEventListener('change', sync)
     return () => query.removeEventListener('change', sync)
   }, [])
+  useLayoutEffect(() => {
+    if (!mobile || reduced) return
+    const context = gsap.context(() => {
+      for (const [index, card] of Array.from(mobileSteps.current.children).entries()) {
+        gsap.from(card, {
+          y: 32, rotation: index % 2 ? 2 : -2, scale: .94, opacity: .55,
+          transformOrigin: 'center bottom', ease: 'power1.out',
+          scrollTrigger: { trigger: card, start: 'top bottom', end: 'center 73%', scrub: true }
+        })
+      }
+    }, mobileSteps)
+    return () => context.revert()
+  }, [mobile, reduced])
   const folder = <div className="process-folder"><Folder size={mobile ? 0.55 : 1} label="Process" items={copy.steps} color="#7138EF" theme={isDark ? 'dark' : 'light'} /></div>
   const steps = copy.steps.map((step, index) => ({
     label: step.title + '. ' + step.description,
@@ -248,7 +273,7 @@ function ProcessSection({ isDark }) {
   }))
   return <section id="process"><h2>{copy.process}</h2>
     {mobile ? <div className="process-mobile">{folder}
-      <ol>{copy.steps.map((step, index) => <li key={step.title}>
+      <ol ref={mobileSteps}>{copy.steps.map((step, index) => <li key={step.title}>
         <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
         <h3>{step.title.replace(/^\d+\.\s*/, '')}</h3>
         <p>{step.description}</p>
