@@ -80,7 +80,7 @@ function Reasons() {
   const [front, setFront] = useState(null)
   useLayoutEffect(() => {
     const media = gsap.matchMedia()
-    media.add('(min-height: 560px) and (prefers-reduced-motion: no-preference)', () => {
+    media.add('(min-width: 601px) and (min-height: 560px) and (prefers-reduced-motion: no-preference), (max-width: 600px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)', () => {
       const cards = stage.current.querySelectorAll('button')
       const timeline = gsap.timeline({
         scrollTrigger: {

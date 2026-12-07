@@ -23,7 +23,8 @@ export default function ProductGallery({title, children, details, demo}) {
     const desktop = matchMedia('(min-width:800px) and (min-height:600px) and (prefers-reduced-motion:no-preference)')
     let start, distance, travel
     function paint() {
-      if (desktop.matches) rail.scrollLeft = Math.max(0,Math.min(1,(scrollY-start)/distance))*travel
+      if (!desktop.matches) return
+      rail.scrollLeft = Math.max(0,Math.min(1,(scrollY-start)/distance))*travel
       const index = rail.scrollLeft / Math.max(1,travel) * (cards.length-1)
       cards.forEach((card,i)=>{
         const d=Math.max(-1,Math.min(1,i-index))
@@ -45,16 +46,18 @@ export default function ProductGallery({title, children, details, demo}) {
     const observer=new ResizeObserver(measure)
     observer.observe(document.body)
     observer.observe(root)
-    desktop.addEventListener('change',measure)
-    window.addEventListener('scroll',paint,{passive:true})
-    rail.addEventListener('scroll',paint,{passive:true})
+    function configure() {
+      window.removeEventListener('scroll',paint)
+      if (desktop.matches) window.addEventListener('scroll',paint,{passive:true})
+      measure()
+    }
+    desktop.addEventListener('change',configure)
     rail.addEventListener('focusin',focus)
-    measure()
+    configure()
     return ()=>{
       observer.disconnect()
-      desktop.removeEventListener('change',measure)
+      desktop.removeEventListener('change',configure)
       window.removeEventListener('scroll',paint)
-      rail.removeEventListener('scroll',paint)
       rail.removeEventListener('focusin',focus)
     }
   },[])

@@ -349,8 +349,10 @@ function mount(canvas, entrance, showcase) {
       if (portalFade === 0) return
       // Keep the small portal silhouette at device resolution without shading a full-size canvas.
       const required = displaySize * devicePixelRatio
+      // The subdued orbit behind the process cards needs fewer pixels than the hero close-up.
+      const targetResolution = small && orbitWeight > 0 ? Math.min(fullResolution, 768) : fullResolution
       if (small && required < 448 && canvas.width > 512) renderer.setSize(512, 512, false)
-      else if (required > 512 && canvas.width !== fullResolution) renderer.setSize(fullResolution, fullResolution, false)
+      else if (required > 512 && canvas.width !== targetResolution) renderer.setSize(targetResolution, targetResolution, false)
       if(canvas.style.background) canvas.style.background=''
       renderer.render(scene,camera)
     }else{

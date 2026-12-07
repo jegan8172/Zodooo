@@ -107,7 +107,7 @@
 .cascade-stage strong {margin-top:auto;text-transform:uppercase;font-size:clamp(22px,8cqw,44px);line-height:.98;letter-spacing:-.045em;font-weight:800;max-width:19ch}
 .cascade-description {font-size:clamp(14px,3.6cqw,18px);line-height:1.4;max-width:43ch}
 .cascade-stage button:is(:focus-visible,[aria-pressed=true]) {outline:2px solid var(--flight-accent);outline-offset:-3px;background:var(--brand-surface)}
-@media(min-height:560px) and (prefers-reduced-motion:no-preference){
+@media (min-width: 601px) and (min-height: 560px) and (prefers-reduced-motion: no-preference), (max-width: 600px) and (min-height: 700px) and (prefers-reduced-motion: no-preference){
  .cascade-run {height:310svh;margin-inline:calc(50% - 50vw)}
  .cascade-stage {
    --top:clamp(115px,16svh,170px);--step:min(1.6vw,3svh);
@@ -128,7 +128,7 @@
    .cascade-description {font-size:clamp(12px,3.8cqw,15px)}
  }
 }
-@media(max-width:600px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
+@media(max-width:600px) and (min-height:700px) and (prefers-reduced-motion:no-preference){
  .cascade-stage {--step:clamp(34px,6svh,52px);--size:73vw}
  .cascade-stage button {padding:7px 12px 14px;height:clamp(215px,calc(64svh - 95px),380px);gap:7px}
  .cascade-number {font-size:calc(var(--step) - 8px)}
