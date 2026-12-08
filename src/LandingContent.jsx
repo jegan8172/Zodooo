@@ -13,6 +13,7 @@ import { Compass, Layers, MousePointer2, MessagesSquare, Gem, Globe } from 'luci
 import Folder from './components/Folder.jsx'
 import FluidGlass from './components/FluidGlass.jsx'
 import copy from './landing-copy.json'
+import { animateReasonFlames } from './components/reason-flames'
 import './landing-content.css'
 
 
@@ -84,6 +85,8 @@ function Reasons() {
   const [front, setFront] = useState(null)
   useLayoutEffect(() => {
     const media = gsap.matchMedia()
+    media.add('(max-width:760px) and (orientation:portrait)', () =>
+      animateReasonFlames(mobileRun.current, window.matchMedia('(prefers-reduced-motion: reduce)').matches))
     media.add('(max-width:760px) and (orientation:portrait) and (min-height:540px) and (prefers-reduced-motion:no-preference)', () => {
       const slots = Array.from(mobileRun.current.children)
       for (const slot of slots) {
@@ -91,6 +94,7 @@ function Reasons() {
           trigger: slot, start: 'top bottom', end: 'top 42%', scrub: true
         }})
         entrance.from(slot.querySelector('.reason-emblem'), {rotation: -8, y: 6, ease: 'power1.out'}, 0)
+          .from(slot.querySelector('.reason-flame'), {opacity: .42, scaleY: .62, transformOrigin: 'bottom', ease: 'none'}, 0)
           .from(slot.querySelector('.reason-rule'), {scaleX: .12, transformOrigin: 'left', ease: 'none'}, 0)
       }
       slots.slice(1).forEach((slot, index) => {
@@ -134,6 +138,7 @@ function Reasons() {
           <h3>{title}</h3>
           <span className="reason-rule" aria-hidden="true"/>
           <p>{description}</p>
+          <div className="reason-flame" aria-hidden="true"><canvas width="360" height="120"/></div>
         </article></div>
       })}
     </div>

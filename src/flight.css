@@ -230,8 +230,18 @@
     display:flex;flex-direction:column;height:100%;padding:clamp(20px,5.5vw,32px);
     background:var(--brand-surface);color:var(--brand-body);
     border:1px solid color-mix(in srgb,var(--brand-body) 20%,var(--brand-surface));
-    border-top:4px solid var(--foil);border-radius:8px 8px 22px 8px;
+    overflow:hidden;border-radius:20px;box-shadow:0 6px 22px color-mix(in srgb,var(--foil) 15%,transparent);
+    border-color:color-mix(in srgb,var(--foil) 42%,var(--brand-surface));
+    padding-bottom:0;
   }
+  .reason-flame {
+    margin:auto calc(-1 * clamp(20px,5.5vw,32px)) 0;
+    height:clamp(68px,21vw,108px);
+    background:radial-gradient(ellipse at 50% 115%,var(--foil) 15%,transparent 70%),
+      linear-gradient(transparent,color-mix(in srgb,var(--foil) 36%,transparent));
+    pointer-events:none;
+  }
+  .reason-flame canvas {display:block;width:100%;height:100%}
   .reason-mast {display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
   .reason-emblem {display:grid;place-items:center;width:48px;height:44px;border-radius:15px 15px 15px 3px;background:color-mix(in srgb,var(--foil) 20%,var(--brand-surface));color:color-mix(in srgb,var(--foil) 45%,var(--brand-body))}
   .reason-rule {width:100%;height:1px;margin:16px 0;background:linear-gradient(90deg,var(--foil) 0 15%,color-mix(in srgb,var(--brand-body) 19%,transparent) 15%)}
